@@ -150,6 +150,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
         
         ProdutosDAO produtodao = new ProdutosDAO();
         produtodao.cadastrarProduto(produto);
+        limparCampos();
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
@@ -191,6 +192,11 @@ public class cadastroVIEW extends javax.swing.JFrame {
                 new cadastroVIEW().setVisible(true);
             }
         });
+    }
+    
+    public void limparCampos(){
+        cadastroNome.setText("");
+        cadastroValor.setText("");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
