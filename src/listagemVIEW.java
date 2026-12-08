@@ -18,6 +18,7 @@ public class listagemVIEW extends javax.swing.JFrame {
      */
     public listagemVIEW() {
         initComponents();
+      //  carregarTabela();
         listarProdutos();
     }
 
@@ -219,7 +220,30 @@ public class listagemVIEW extends javax.swing.JFrame {
                 });
             }
         } catch (Exception e) {
+            
         }
     
     }
+    
+  
+    private void carregarTabela() {
+    ProdutosDAO dao = new ProdutosDAO();
+    ArrayList<ProdutosDTO> lista = dao.listarProdutos();
+    
+    // Pega o modelo da sua JTable (mude "tabelaProdutos" para o nome da sua tabela)
+    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) listaProdutos.getModel();
+    
+    // Limpa a tabela antes de preencher
+    modelo.setNumRows(0); 
+    
+    // Adiciona as linhas
+    for (ProdutosDTO p : lista) {
+        modelo.addRow(new Object[]{
+            p.getId(),
+            p.getNome(),
+            p.getValor(),
+            p.getStatus()
+        });
+    }
+}
 }
