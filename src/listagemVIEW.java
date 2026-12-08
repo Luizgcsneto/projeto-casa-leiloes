@@ -18,7 +18,6 @@ public class listagemVIEW extends javax.swing.JFrame {
      */
     public listagemVIEW() {
         initComponents();
-      //  carregarTabela();
         listarProdutos();
     }
 
@@ -137,12 +136,30 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
+        /*String id = id_produto_venda.getText();
         
         ProdutosDAO produtosdao = new ProdutosDAO();
         
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        produtosdao.venderProduto(Integer.parseInt(id));
+        listarProdutos();*/
+        
+         try {
+            if (id_produto_venda.getText().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Digite o ID do produto para vender!");
+                return;
+            }
+            
+            int id = Integer.parseInt(id_produto_venda.getText());
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            produtosdao.venderProduto(id);
+            
+            // Limpa o campo e atualiza a tabela
+            id_produto_venda.setText("");
+            listarProdutos();
+            
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "O ID deve ser um número válido!");
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
@@ -224,26 +241,5 @@ public class listagemVIEW extends javax.swing.JFrame {
         }
     
     }
-    
-  
-    private void carregarTabela() {
-    ProdutosDAO dao = new ProdutosDAO();
-    ArrayList<ProdutosDTO> lista = dao.listarProdutos();
-    
-    // Pega o modelo da sua JTable (mude "tabelaProdutos" para o nome da sua tabela)
-    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) listaProdutos.getModel();
-    
-    // Limpa a tabela antes de preencher
-    modelo.setNumRows(0); 
-    
-    // Adiciona as linhas
-    for (ProdutosDTO p : lista) {
-        modelo.addRow(new Object[]{
-            p.getId(),
-            p.getNome(),
-            p.getValor(),
-            p.getStatus()
-        });
-    }
-}
+
 }
