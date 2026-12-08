@@ -49,19 +49,14 @@ public class ProdutosDAO {
     }
         
        
-        
-        
     }
     
-    public ArrayList<ProdutosDTO> listarProdutos(){
-        
+    public ArrayList<ProdutosDTO> listarProdutos(){      
          listagem.clear(); // Limpa a lista antes de buscar novos dados
-        String sql = "SELECT * FROM produtos";
-        
+        String sql = "SELECT * FROM produtos"; 
         try {
             conectaDAO conexao = new conectaDAO();
-            conn = conexao.connectDB();
-            
+            conn = conexao.connectDB(); 
             prep = conn.prepareStatement(sql);
             resultset = prep.executeQuery();
             
@@ -71,7 +66,6 @@ public class ProdutosDAO {
                 produto.setNome(resultset.getString("nome"));
                 produto.setValor(resultset.getInt("valor"));
                 produto.setStatus(resultset.getString("status"));
-                
                 listagem.add(produto);
             }
         } catch (SQLException erro) {
@@ -85,13 +79,32 @@ public class ProdutosDAO {
                 // Ignora erros ao fechar
             }
         }
-        
         return listagem;
     }
     
     
-  
-    
+    public void venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
         
+        try {
+            conectaDAO conexao = new conectaDAO();
+            conn = conexao.connectDB();
+            
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+            
+            prep.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+            
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + erro.getMessage());
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (SQLException ex) {}
+        }
+    }
+    
 }
 
