@@ -136,13 +136,7 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        /*String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();*/
-        
+ 
          try {
             if (id_produto_venda.getText().isEmpty()) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Digite o ID do produto para vender!");
@@ -153,7 +147,7 @@ public class listagemVIEW extends javax.swing.JFrame {
             ProdutosDAO produtosdao = new ProdutosDAO();
             produtosdao.venderProduto(id);
             
-            // Limpa o campo e atualiza a tabela
+
             id_produto_venda.setText("");
             listarProdutos();
             
@@ -163,8 +157,8 @@ public class listagemVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+      vendasVIEW telaVendas = new vendasVIEW();
+      telaVendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
